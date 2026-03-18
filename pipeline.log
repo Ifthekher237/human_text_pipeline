@@ -1,0 +1,436 @@
+15:39:27  [INFO]  main — =================================================================
+15:39:27  [INFO]  main —   HUMAN TEXT DATASET COLLECTION PIPELINE
+15:39:27  [INFO]  main —   Target: 1400 records
+15:39:27  [INFO]  main —   Output: output/human_texts_dataset.csv
+15:39:27  [INFO]  main — =================================================================
+15:39:27  [INFO]  main — Starting fresh — no existing CSV found.
+15:39:27  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:39:27  [INFO]  main — Running: HACKERNEWS | Need: 180 more records
+15:39:27  [INFO]  main — ───────────────────────────────────────────────────────
+15:39:27  [INFO]  hackernews — [HackerNews] Starting — target: 180
+15:39:28  [INFO]  hackernews — [HackerNews] tag=comment page=0 → +18 (total 18)
+15:39:29  [INFO]  hackernews — [HackerNews] tag=comment page=1 → +20 (total 38)
+15:39:30  [INFO]  hackernews — [HackerNews] tag=comment page=2 → +15 (total 53)
+15:39:32  [INFO]  hackernews — [HackerNews] tag=comment page=3 → +13 (total 66)
+15:39:33  [INFO]  hackernews — [HackerNews] tag=comment page=4 → +16 (total 82)
+15:39:34  [INFO]  hackernews — [HackerNews] tag=comment page=5 → +16 (total 98)
+15:39:36  [INFO]  hackernews — [HackerNews] tag=comment page=6 → +18 (total 116)
+15:39:37  [INFO]  hackernews — [HackerNews] tag=comment page=7 → +21 (total 137)
+15:39:38  [INFO]  hackernews — [HackerNews] tag=comment page=8 → +20 (total 157)
+15:39:39  [INFO]  hackernews — [HackerNews] tag=comment page=9 → +23 (total 180)
+15:39:39  [INFO]  hackernews — [HackerNews] Finished — collected 180
+15:39:39  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:39:39  [INFO]  main — Running: STACKEXCHANGE | Need: 220 more records
+15:39:39  [INFO]  main — ───────────────────────────────────────────────────────
+15:39:39  [INFO]  stackexchange — [StackExchange] Starting — target: 220
+15:39:40  [INFO]  stackexchange — [StackExchange] site=stackoverflow page=1 +30 (site_total=30, overall=30)
+15:39:42  [INFO]  stackexchange — [StackExchange] site=stackoverflow page=2 +15 (site_total=45, overall=45)
+15:39:44  [INFO]  stackexchange — [StackExchange] site=travel page=1 +28 (site_total=28, overall=73)
+15:39:45  [INFO]  stackexchange — [StackExchange] site=travel page=2 +2 (site_total=30, overall=75)
+15:39:47  [INFO]  stackexchange — [StackExchange] site=cooking page=1 +29 (site_total=29, overall=104)
+15:39:48  [INFO]  stackexchange — [StackExchange] site=cooking page=2 +1 (site_total=30, overall=105)
+15:39:50  [INFO]  stackexchange — [StackExchange] site=english page=1 +29 (site_total=29, overall=134)
+15:39:51  [INFO]  stackexchange — [StackExchange] site=english page=2 +1 (site_total=30, overall=135)
+15:39:53  [INFO]  stackexchange — [StackExchange] site=workplace page=1 +30 (site_total=30, overall=165)
+15:39:55  [INFO]  stackexchange — [StackExchange] site=scifi page=1 +20 (site_total=20, overall=185)
+15:39:56  [INFO]  stackexchange — [StackExchange] site=scifi page=2 +5 (site_total=25, overall=190)
+15:39:58  [INFO]  stackexchange — [StackExchange] site=worldbuilding page=1 +27 (site_total=27, overall=217)
+15:39:59  [INFO]  stackexchange — [StackExchange] site=worldbuilding page=2 +3 (site_total=30, overall=220)
+15:40:00  [INFO]  stackexchange — [StackExchange] Finished — collected 220
+15:40:00  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:40:00  [INFO]  main — Running: GUTENBERG | Need: 100 more records
+15:40:00  [INFO]  main — ───────────────────────────────────────────────────────
+15:40:00  [INFO]  gutenberg — [Gutenberg] Starting — target: 100
+15:40:21  [WARNING]  gutenberg — Gutendex fetch error genre=fiction: HTTPSConnectionPool(host='gutendex.com', port=443): Read timed out. (read timeout=20)
+15:40:37  [WARNING]  gutenberg — Gutendex fetch error genre=history: 503 Server Error: Service Unavailable for url: https://gutendex.com/books?topic=history&languages=en&page=1
+15:40:57  [WARNING]  gutenberg — Gutendex fetch error genre=philosophy: HTTPSConnectionPool(host='gutendex.com', port=443): Read timed out. (read timeout=20)
+15:41:18  [WARNING]  gutenberg — Gutendex fetch error genre=science: HTTPSConnectionPool(host='gutendex.com', port=443): Read timed out. (read timeout=20)
+15:41:39  [WARNING]  gutenberg — Gutendex fetch error genre=adventure: HTTPSConnectionPool(host='gutendex.com', port=443): Read timed out. (read timeout=20)
+15:41:39  [INFO]  gutenberg — [Gutenberg] Finished — collected 0
+15:41:39  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:41:39  [INFO]  main — Running: WIKIPEDIA | Need: 180 more records
+15:41:39  [INFO]  main — ───────────────────────────────────────────────────────
+15:41:39  [INFO]  wikipedia — [Wikipedia] Starting — target: 180
+15:41:39  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Climate change': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Climate%20change
+15:41:40  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'World War II': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/World%20War%20II
+15:41:41  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Machine learning': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Machine%20learning
+15:41:41  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Solar system': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Solar%20system
+15:41:42  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Renaissance': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Renaissance
+15:41:42  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Ancient Rome': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Ancient%20Rome
+15:41:43  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Psychology': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Psychology
+15:41:44  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Jazz music': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Jazz%20music
+15:41:44  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Evolution': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Evolution
+15:41:45  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Quantum mechanics': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Quantum%20mechanics
+15:41:46  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'French Revolution': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/French%20Revolution
+15:41:46  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Buddhism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Buddhism
+15:41:47  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Apollo program': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Apollo%20program
+15:41:47  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Roman Empire': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Roman%20Empire
+15:41:48  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'History of the Internet': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/History%20of%20the%20Internet
+15:41:49  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Great Depression': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Great%20Depression
+15:41:49  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Cold War': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Cold%20War
+15:41:50  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Human migration': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Human%20migration
+15:41:50  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Plate tectonics': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Plate%20tectonics
+15:41:51  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'DNA': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/DNA
+15:41:52  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Black hole': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Black%20hole
+15:41:52  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'William Shakespeare': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/William%20Shakespeare
+15:41:53  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Leonardo da Vinci': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Leonardo%20da%20Vinci
+15:41:54  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Albert Einstein': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Albert%20Einstein
+15:41:54  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Industrial Revolution': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Industrial%20Revolution
+15:41:55  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Ottoman Empire': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Ottoman%20Empire
+15:41:55  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Silk Road': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Silk%20Road
+15:41:56  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Democracy': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Democracy
+15:41:57  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Olympic Games': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Olympic%20Games
+15:41:57  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Periodic table': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Periodic%20table
+15:41:58  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Magna Carta': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Magna%20Carta
+15:41:58  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Enlightenment': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Enlightenment
+15:41:59  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Baroque music': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Baroque%20music
+15:42:00  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Human anatomy': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Human%20anatomy
+15:42:00  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Artificial intelligence': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Artificial%20intelligence
+15:42:01  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Cryptocurrency': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Cryptocurrency
+15:42:02  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Photography history': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Photography%20history
+15:42:02  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Roman Catholic Church': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Roman%20Catholic%20Church
+15:42:03  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Amazon River': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Amazon%20River
+15:42:03  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Ancient Egypt': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Ancient%20Egypt
+15:42:04  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Byzantine Empire': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Byzantine%20Empire
+15:42:05  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Colonialism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Colonialism
+15:42:05  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'History of medicine': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/History%20of%20medicine
+15:42:06  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Impressionism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Impressionism
+15:42:06  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Nuclear physics': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Nuclear%20physics
+15:42:07  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Romanticism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Romanticism
+15:42:08  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Stoicism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Stoicism
+15:42:08  [INFO]  wikipedia — [Wikipedia] Finished — collected 0
+15:42:08  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:42:08  [INFO]  main — Running: WAYBACK | Need: 250 more records
+15:42:08  [INFO]  main — ───────────────────────────────────────────────────────
+15:42:08  [ERROR]  main — [wayback] FATAL ERROR: lxml.html.clean module is now a separate project lxml_html_clean.
+Install lxml[html_clean] or lxml_html_clean directly.
+Traceback (most recent call last):
+  File "/workspaces/human_text_pipeline/main.py", line 103, in run_pipeline
+    n = runner_fn(quota, dedup, writer)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/human_text_pipeline/main.py", line 175, in _run_wayback
+    from collectors.wayback_collector import collect
+  File "/workspaces/human_text_pipeline/collectors/wayback_collector.py", line 12, in <module>
+    from newspaper import Article, ArticleException
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/__init__.py", line 10, in <module>
+    from .api import (build, build_article, fulltext, hot, languages,
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/api.py", line 14, in <module>
+    from .article import Article
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/article.py", line 15, in <module>
+    from . import network
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/network.py", line 14, in <module>
+    from .configuration import Configuration
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/configuration.py", line 15, in <module>
+    from .parsers import Parser
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/parsers.py", line 12, in <module>
+    import lxml.html.clean
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/lxml/html/clean.py", line 18, in <module>
+    raise ImportError(
+ImportError: lxml.html.clean module is now a separate project lxml_html_clean.
+Install lxml[html_clean] or lxml_html_clean directly.
+15:42:08  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:42:08  [INFO]  main — Running: REDDIT | Need: 250 more records
+15:42:08  [INFO]  main — ───────────────────────────────────────────────────────
+15:42:08  [INFO]  reddit — [Reddit] Starting (no-API mode) — target: 250
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/AskReddit top posts...
+15:42:08  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/AskReddit/top.json
+15:42:08  [INFO]  reddit — [Reddit] r/AskReddit → 0 posts fetched
+15:42:08  [INFO]  reddit — [Reddit] r/AskReddit collected 0 (overall 0)
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/worldnews top posts...
+15:42:08  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/worldnews/top.json
+15:42:08  [INFO]  reddit — [Reddit] r/worldnews → 0 posts fetched
+15:42:08  [INFO]  reddit — [Reddit] r/worldnews collected 0 (overall 0)
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/science top posts...
+15:42:08  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/science/top.json
+15:42:08  [INFO]  reddit — [Reddit] r/science → 0 posts fetched
+15:42:08  [INFO]  reddit — [Reddit] r/science collected 0 (overall 0)
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/todayilearned top posts...
+15:42:08  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/todayilearned/top.json
+15:42:08  [INFO]  reddit — [Reddit] r/todayilearned → 0 posts fetched
+15:42:08  [INFO]  reddit — [Reddit] r/todayilearned collected 0 (overall 0)
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/personalfinance top posts...
+15:42:08  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/personalfinance/top.json
+15:42:08  [INFO]  reddit — [Reddit] r/personalfinance → 0 posts fetched
+15:42:08  [INFO]  reddit — [Reddit] r/personalfinance collected 0 (overall 0)
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/travel top posts...
+15:42:08  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/travel/top.json
+15:42:08  [INFO]  reddit — [Reddit] r/travel → 0 posts fetched
+15:42:08  [INFO]  reddit — [Reddit] r/travel collected 0 (overall 0)
+15:42:08  [INFO]  reddit — [Reddit] Fetching r/LifeAdvice top posts...
+15:42:09  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/LifeAdvice/top.json
+15:42:09  [INFO]  reddit — [Reddit] r/LifeAdvice → 0 posts fetched
+15:42:09  [INFO]  reddit — [Reddit] r/LifeAdvice collected 0 (overall 0)
+15:42:09  [INFO]  reddit — [Reddit] Fetching r/tifu top posts...
+15:42:09  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/tifu/top.json
+15:42:09  [INFO]  reddit — [Reddit] r/tifu → 0 posts fetched
+15:42:09  [INFO]  reddit — [Reddit] r/tifu collected 0 (overall 0)
+15:42:09  [INFO]  reddit — [Reddit] Fetching r/relationship_advice top posts...
+15:42:09  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/relationship_advice/top.json
+15:42:09  [INFO]  reddit — [Reddit] r/relationship_advice → 0 posts fetched
+15:42:09  [INFO]  reddit — [Reddit] r/relationship_advice collected 0 (overall 0)
+15:42:09  [INFO]  reddit — [Reddit] Fetching r/cooking top posts...
+15:42:09  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/cooking/top.json
+15:42:09  [INFO]  reddit — [Reddit] r/cooking → 0 posts fetched
+15:42:09  [INFO]  reddit — [Reddit] r/cooking collected 0 (overall 0)
+15:42:09  [INFO]  reddit — [Reddit] Fetching r/explainlikeimfive top posts...
+15:42:09  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/explainlikeimfive/top.json
+15:42:09  [INFO]  reddit — [Reddit] r/explainlikeimfive → 0 posts fetched
+15:42:09  [INFO]  reddit — [Reddit] r/explainlikeimfive collected 0 (overall 0)
+15:42:09  [INFO]  reddit — [Reddit] Finished — collected 0
+15:42:09  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:42:09  [INFO]  main — Running: AMAZON | Need: 220 more records
+15:42:09  [INFO]  main — ───────────────────────────────────────────────────────
+15:42:09  [INFO]  amazon — [Amazon] Starting — target: 220
+15:42:09  [WARNING]  amazon — [Amazon] No .html files found in 'amazon_html_exports'.
+15:42:09  [INFO]  amazon — [Amazon] Finished — collected 0
+15:42:09  [INFO]  main — 
+=================================================================
+15:42:09  [INFO]  main —   PIPELINE COMPLETE — SUMMARY
+15:42:09  [INFO]  main — =================================================================
+15:42:09  [INFO]  main —   Total records in dataset : 400
+15:42:09  [INFO]  main —   Collected this run       : 400
+15:42:09  [INFO]  main —   Run duration             : 162.1s
+15:42:09  [INFO]  main — 
+15:42:09  [INFO]  main —   Source                 Target    Total   This Run
+15:42:09  [INFO]  main —   ──────────────────────────────────────────────────
+15:42:09  [INFO]  main —   hackernews                180      180        180  ✓
+15:42:09  [INFO]  main —   stackexchange             220      220        220  ✓
+15:42:09  [INFO]  main —   gutenberg                 100        0          0  (100 remaining)
+15:42:09  [INFO]  main —   wikipedia                 180        0          0  (180 remaining)
+15:42:09  [INFO]  main —   wayback                   250        0          0  (250 remaining)
+15:42:09  [INFO]  main —   reddit                    250        0          0  (250 remaining)
+15:42:09  [INFO]  main —   amazon                    220        0          0  (220 remaining)
+15:42:09  [INFO]  main — 
+  Average word count : 130
+15:42:09  [INFO]  main —   Min word count     : 50
+15:42:09  [INFO]  main —   Max word count     : 296
+15:42:09  [INFO]  main — 
+  Output file: output/human_texts_dataset.csv
+15:42:09  [INFO]  main — =================================================================
+15:47:13  [INFO]  main — =================================================================
+15:47:13  [INFO]  main —   HUMAN TEXT DATASET COLLECTION PIPELINE
+15:47:13  [INFO]  main —   Target: 1400 records
+15:47:13  [INFO]  main —   Output: output/human_texts_dataset.csv
+15:47:13  [INFO]  main — =================================================================
+15:47:13  [INFO]  main — Resuming: found 400 existing records (400 unique texts loaded into deduplicator)
+15:47:13  [INFO]  main —   Already collected: hackernews → 180
+15:47:13  [INFO]  main —   Already collected: stackexchange → 220
+15:47:13  [INFO]  main — [hackernews] Quota already met (180 records). Skipping.
+15:47:13  [INFO]  main — [stackexchange] Quota already met (220 records). Skipping.
+15:47:13  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:47:13  [INFO]  main — Running: GUTENBERG | Need: 100 more records
+15:47:13  [INFO]  main — ───────────────────────────────────────────────────────
+15:47:13  [INFO]  gutenberg — [Gutenberg] Starting (direct mode) — target: 100
+15:47:13  [INFO]  gutenberg — [Gutenberg] Downloading: 'Pride and Prejudice' by Jane Austen (ID 1342)
+15:47:15  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Pride and Prejudice'.
+15:47:15  [INFO]  gutenberg — [Gutenberg] Downloading: 'Frankenstein' by Mary Shelley (ID 84)
+15:47:17  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Frankenstein'.
+15:47:17  [INFO]  gutenberg — [Gutenberg] Downloading: 'The Adventures of Sherlock Holmes' by Arthur Conan Doyle (ID 1661)
+15:47:19  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'The Adventures of Sherlock Holmes'.
+15:47:19  [INFO]  gutenberg — [Gutenberg] Downloading: 'Alice's Adventures in Wonderland' by Lewis Carroll (ID 11)
+15:47:20  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Alice's Adventures in Wonderland'.
+15:47:20  [INFO]  gutenberg — [Gutenberg] Downloading: 'A Tale of Two Cities' by Charles Dickens (ID 98)
+15:47:22  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'A Tale of Two Cities'.
+15:47:22  [INFO]  gutenberg — [Gutenberg] Downloading: 'A Modest Proposal' by Jonathan Swift (ID 1080)
+15:47:22  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'A Modest Proposal'.
+15:47:22  [INFO]  gutenberg — [Gutenberg] Downloading: 'The Adventures of Tom Sawyer' by Mark Twain (ID 74)
+15:47:24  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'The Adventures of Tom Sawyer'.
+15:47:24  [INFO]  gutenberg — [Gutenberg] Downloading: 'Adventures of Huckleberry Finn' by Mark Twain (ID 76)
+15:47:26  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Adventures of Huckleberry Finn'.
+15:47:26  [INFO]  gutenberg — [Gutenberg] Downloading: 'Moby Dick' by Herman Melville (ID 2701)
+15:47:28  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Moby Dick'.
+15:47:28  [INFO]  gutenberg — [Gutenberg] Downloading: 'Jane Eyre' by Charlotte Brontë (ID 1260)
+15:47:30  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Jane Eyre'.
+15:47:30  [INFO]  gutenberg — [Gutenberg] Downloading: 'The Picture of Dorian Gray' by Oscar Wilde (ID 174)
+15:47:31  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'The Picture of Dorian Gray'.
+15:47:31  [INFO]  gutenberg — [Gutenberg] Downloading: 'Dracula' by Bram Stoker (ID 345)
+15:47:33  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Dracula'.
+15:47:33  [INFO]  gutenberg — [Gutenberg] Downloading: 'A Doll's House' by Henrik Ibsen (ID 2542)
+15:47:34  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'A Doll's House'.
+15:47:34  [INFO]  gutenberg — [Gutenberg] Downloading: 'Peter Pan' by J.M. Barrie (ID 16)
+15:47:36  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Peter Pan'.
+15:47:36  [INFO]  gutenberg — [Gutenberg] Downloading: 'The Yellow Wallpaper' by Charlotte Perkins (ID 1952)
+15:47:37  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'The Yellow Wallpaper'.
+15:47:37  [INFO]  gutenberg — [Gutenberg] Downloading: 'The Declaration of Independence' by US Founders (ID 1)
+15:47:38  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'The Declaration of Independence'.
+15:47:38  [INFO]  gutenberg — [Gutenberg] Downloading: 'The United States Bill of Rights' by US Congress (ID 5)
+15:47:39  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'The United States Bill of Rights'.
+15:47:39  [INFO]  gutenberg — [Gutenberg] Downloading: 'War and Peace (excerpt)' by Leo Tolstoy (ID 2600)
+15:47:41  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'War and Peace (excerpt)'.
+15:47:41  [INFO]  gutenberg — [Gutenberg] Downloading: 'Ulysses' by James Joyce (ID 4300)
+15:47:43  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Ulysses'.
+15:47:43  [INFO]  gutenberg — [Gutenberg] Downloading: 'Wuthering Heights' by Emily Brontë (ID 768)
+15:47:45  [WARNING]  gutenberg — [Gutenberg] No usable chunks extracted from 'Wuthering Heights'.
+15:47:45  [INFO]  gutenberg — [Gutenberg] Finished — collected 0 from 20 books.
+15:47:45  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:47:45  [INFO]  main — Running: WIKIPEDIA | Need: 180 more records
+15:47:45  [INFO]  main — ───────────────────────────────────────────────────────
+15:47:45  [INFO]  wikipedia — [Wikipedia] Starting — target: 180
+15:47:46  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Climate change': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Climate%20change
+15:47:46  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'World War II': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/World%20War%20II
+15:47:47  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Machine learning': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Machine%20learning
+15:47:47  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Solar system': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Solar%20system
+15:47:48  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Renaissance': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Renaissance
+15:47:49  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Ancient Rome': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Ancient%20Rome
+15:47:49  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Psychology': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Psychology
+15:47:50  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Jazz music': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Jazz%20music
+15:47:51  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Evolution': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Evolution
+15:47:51  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Quantum mechanics': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Quantum%20mechanics
+15:47:52  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'French Revolution': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/French%20Revolution
+15:47:52  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Buddhism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Buddhism
+15:47:53  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Apollo program': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Apollo%20program
+15:47:54  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Roman Empire': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Roman%20Empire
+15:47:54  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'History of the Internet': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/History%20of%20the%20Internet
+15:47:55  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Great Depression': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Great%20Depression
+15:47:55  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Cold War': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Cold%20War
+15:47:56  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Human migration': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Human%20migration
+15:47:57  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Plate tectonics': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Plate%20tectonics
+15:47:57  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'DNA': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/DNA
+15:47:58  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Black hole': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Black%20hole
+15:47:59  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'William Shakespeare': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/William%20Shakespeare
+15:47:59  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Leonardo da Vinci': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Leonardo%20da%20Vinci
+15:48:00  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Albert Einstein': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Albert%20Einstein
+15:48:00  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Industrial Revolution': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Industrial%20Revolution
+15:48:01  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Ottoman Empire': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Ottoman%20Empire
+15:48:02  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Silk Road': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Silk%20Road
+15:48:02  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Democracy': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Democracy
+15:48:03  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Olympic Games': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Olympic%20Games
+15:48:03  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Periodic table': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Periodic%20table
+15:48:04  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Magna Carta': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Magna%20Carta
+15:48:05  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Enlightenment': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Enlightenment
+15:48:05  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Baroque music': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Baroque%20music
+15:48:06  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Human anatomy': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Human%20anatomy
+15:48:06  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Artificial intelligence': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Artificial%20intelligence
+15:48:07  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Cryptocurrency': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Cryptocurrency
+15:48:08  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Photography history': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Photography%20history
+15:48:08  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Roman Catholic Church': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Roman%20Catholic%20Church
+15:48:09  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Amazon River': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Amazon%20River
+15:48:10  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Ancient Egypt': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Ancient%20Egypt
+15:48:10  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Byzantine Empire': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Byzantine%20Empire
+15:48:11  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Colonialism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Colonialism
+15:48:11  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'History of medicine': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/History%20of%20medicine
+15:48:12  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Impressionism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Impressionism
+15:48:13  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Nuclear physics': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Nuclear%20physics
+15:48:13  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Romanticism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Romanticism
+15:48:14  [WARNING]  wikipedia — [Wikipedia] HTML fetch error 'Stoicism': 403 Client Error: Forbidden for url: https://en.wikipedia.org/api/rest_v1/page/html/Stoicism
+15:48:14  [INFO]  wikipedia — [Wikipedia] Finished — collected 0
+15:48:14  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:48:14  [INFO]  main — Running: WAYBACK | Need: 250 more records
+15:48:14  [INFO]  main — ───────────────────────────────────────────────────────
+15:48:14  [ERROR]  main — [wayback] FATAL ERROR: lxml.html.clean module is now a separate project lxml_html_clean.
+Install lxml[html_clean] or lxml_html_clean directly.
+Traceback (most recent call last):
+  File "/workspaces/human_text_pipeline/main.py", line 103, in run_pipeline
+    n = runner_fn(quota, dedup, writer)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/human_text_pipeline/main.py", line 175, in _run_wayback
+    from collectors.wayback_collector import collect
+  File "/workspaces/human_text_pipeline/collectors/wayback_collector.py", line 12, in <module>
+    from newspaper import Article, ArticleException
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/__init__.py", line 10, in <module>
+    from .api import (build, build_article, fulltext, hot, languages,
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/api.py", line 14, in <module>
+    from .article import Article
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/article.py", line 15, in <module>
+    from . import network
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/network.py", line 14, in <module>
+    from .configuration import Configuration
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/configuration.py", line 15, in <module>
+    from .parsers import Parser
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/newspaper/parsers.py", line 12, in <module>
+    import lxml.html.clean
+  File "/usr/local/python/3.12.1/lib/python3.12/site-packages/lxml/html/clean.py", line 18, in <module>
+    raise ImportError(
+ImportError: lxml.html.clean module is now a separate project lxml_html_clean.
+Install lxml[html_clean] or lxml_html_clean directly.
+15:48:14  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:48:14  [INFO]  main — Running: REDDIT | Need: 250 more records
+15:48:14  [INFO]  main — ───────────────────────────────────────────────────────
+15:48:14  [INFO]  reddit — [Reddit] Starting (no-API mode) — target: 250
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/AskReddit top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/AskReddit/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/AskReddit → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/AskReddit collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/worldnews top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/worldnews/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/worldnews → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/worldnews collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/science top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/science/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/science → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/science collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/todayilearned top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/todayilearned/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/todayilearned → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/todayilearned collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/personalfinance top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/personalfinance/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/personalfinance → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/personalfinance collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/travel top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/travel/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/travel → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/travel collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/LifeAdvice top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/LifeAdvice/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/LifeAdvice → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/LifeAdvice collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/tifu top posts...
+15:48:14  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/tifu/top.json
+15:48:14  [INFO]  reddit — [Reddit] r/tifu → 0 posts fetched
+15:48:14  [INFO]  reddit — [Reddit] r/tifu collected 0 (overall 0)
+15:48:14  [INFO]  reddit — [Reddit] Fetching r/relationship_advice top posts...
+15:48:15  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/relationship_advice/top.json
+15:48:15  [INFO]  reddit — [Reddit] r/relationship_advice → 0 posts fetched
+15:48:15  [INFO]  reddit — [Reddit] r/relationship_advice collected 0 (overall 0)
+15:48:15  [INFO]  reddit — [Reddit] Fetching r/cooking top posts...
+15:48:15  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/cooking/top.json
+15:48:15  [INFO]  reddit — [Reddit] r/cooking → 0 posts fetched
+15:48:15  [INFO]  reddit — [Reddit] r/cooking collected 0 (overall 0)
+15:48:15  [INFO]  reddit — [Reddit] Fetching r/explainlikeimfive top posts...
+15:48:15  [WARNING]  reddit — [Reddit] HTTP 403 for https://www.reddit.com/r/explainlikeimfive/top.json
+15:48:15  [INFO]  reddit — [Reddit] r/explainlikeimfive → 0 posts fetched
+15:48:15  [INFO]  reddit — [Reddit] r/explainlikeimfive collected 0 (overall 0)
+15:48:15  [INFO]  reddit — [Reddit] Finished — collected 0
+15:48:15  [INFO]  main — 
+───────────────────────────────────────────────────────
+15:48:15  [INFO]  main — Running: AMAZON | Need: 220 more records
+15:48:15  [INFO]  main — ───────────────────────────────────────────────────────
+15:48:15  [INFO]  amazon — [Amazon] Starting — target: 220
+15:48:15  [WARNING]  amazon — [Amazon] No .html files found in 'amazon_html_exports'.
+15:48:15  [INFO]  amazon — [Amazon] Finished — collected 0
+15:48:15  [INFO]  main — 
+=================================================================
+15:48:15  [INFO]  main —   PIPELINE COMPLETE — SUMMARY
+15:48:15  [INFO]  main — =================================================================
+15:48:15  [INFO]  main —   Total records in dataset : 400
+15:48:15  [INFO]  main —   Collected this run       : 0
+15:48:15  [INFO]  main —   Run duration             : 61.6s
+15:48:15  [INFO]  main — 
+15:48:15  [INFO]  main —   Source                 Target    Total   This Run
+15:48:15  [INFO]  main —   ──────────────────────────────────────────────────
+15:48:15  [INFO]  main —   hackernews                180      180          0  ✓
+15:48:15  [INFO]  main —   stackexchange             220      220          0  ✓
+15:48:15  [INFO]  main —   gutenberg                 100        0          0  (100 remaining)
+15:48:15  [INFO]  main —   wikipedia                 180        0          0  (180 remaining)
+15:48:15  [INFO]  main —   wayback                   250        0          0  (250 remaining)
+15:48:15  [INFO]  main —   reddit                    250        0          0  (250 remaining)
+15:48:15  [INFO]  main —   amazon                    220        0          0  (220 remaining)
+15:48:15  [INFO]  main — 
+  Average word count : 130
+15:48:15  [INFO]  main —   Min word count     : 50
+15:48:15  [INFO]  main —   Max word count     : 296
+15:48:15  [INFO]  main — 
+  Output file: output/human_texts_dataset.csv
+15:48:15  [INFO]  main — =================================================================
