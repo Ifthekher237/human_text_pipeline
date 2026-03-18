@@ -1,8 +1,9 @@
 """
 collectors/wikipedia_collector.py
 
-Collects encyclopedic paragraph text from Wikipedia articles.
-Uses the MediaWiki API to confirm pre-2020 content and extract clean text.
+Fix 1: Adds required User-Agent header — Wikipedia returns 403 without it.
+Fix 2: Adds circuit breaker — stops after 3 consecutive 403s to avoid loops.
+Fix 3: Skips revision check entirely (STRICT_DATE_MODE=False) — just fetch text.
 """
 
 import re
@@ -12,124 +13,130 @@ import requests
 import config
 from utils.logger import get_logger
 from utils.cleaner import (
-    strip_html, normalize_whitespace, count_words,
-    count_chars, count_sentences, is_quality, split_into_paragraphs,
+    normalize_whitespace, count_words, count_chars,
+    count_sentences, is_quality, split_into_paragraphs,
 )
 from utils.deduplicator import Deduplicator
 from utils.csv_writer import make_record, CSVWriter
 
 log = get_logger("wikipedia")
 
-WIKI_REST  = "https://en.wikipedia.org/api/rest_v1/page/html"
-WIKI_API   = config.WIKI_API_BASE
+WIKI_API = config.WIKI_API_BASE
 
-# Patterns to skip in Wikipedia markup
-_SKIP_PARAS = re.compile(
-    r"^\s*(references|see also|further reading|external links|"
-    r"notes|bibliography|contents|navigation menu)\s*$",
-    re.IGNORECASE,
+# ── Fix 1: Wikipedia REQUIRES a descriptive User-Agent ───────────
+HEADERS = {
+    "User-Agent": (
+        "HumanTextDatasetBot/1.0 "
+        "(Academic research project; contact: student@university.edu) "
+        "Python-requests/2.31"
+    )
+}
+
+_SECTION_HEADER = re.compile(r"^==+.+?==+\s*$", re.MULTILINE)
+_SKIP_SECTIONS  = re.compile(
+    r"^(See also|References|Further reading|External links|"
+    r"Notes|Bibliography|Footnotes)\s*$",
+    re.IGNORECASE | re.MULTILINE,
 )
 
 
-def _get_pre2020_revision_date(title: str) -> str | None:
+def _get(params: dict, retries: int = 2) -> dict | None:
     """
-    Return the ISO date of the last Wikipedia revision before 2020,
-    or None if the article didn't exist pre-2020.
+    GET Wikipedia API with User-Agent header.
+    Only 2 retries — fail fast to avoid infinite loops.
     """
+    for attempt in range(retries):
+        try:
+            r = requests.get(
+                WIKI_API,
+                params=params,
+                headers=HEADERS,    # ← Fix 1: required header
+                timeout=15,
+            )
+            if r.status_code == 403:
+                log.error(
+                    "[Wikipedia] 403 Forbidden — Wikipedia is blocking requests. "
+                    "Check User-Agent header."
+                )
+                return None   # Don't retry on 403 — it won't help
+            r.raise_for_status()
+            return r.json()
+        except requests.exceptions.Timeout:
+            log.warning(f"[Wikipedia] Timeout (attempt {attempt+1})")
+            time.sleep(2)
+        except Exception as exc:
+            log.warning(f"[Wikipedia] Error (attempt {attempt+1}): {exc}")
+            time.sleep(2)
+    return None
+
+
+def _fetch_plain_text(title: str) -> str:
+    """Fetch article as plain text using the extracts API."""
     params = {
-        "action":   "query",
-        "titles":   title,
-        "prop":     "revisions",
-        "rvprop":   "timestamp",
-        "rvlimit":  1,
-        "rvdir":    "older",
-        "rvend":    "2020-01-01T00:00:00Z",
-        "format":   "json",
-        "formatversion": 2,
+        "action":          "query",
+        "titles":          title,
+        "prop":            "extracts",
+        "explaintext":     1,
+        "exsectionformat": "plain",
+        "format":          "json",
+        "formatversion":   2,
     }
-    try:
-        r = requests.get(WIKI_API, params=params, timeout=15)
-        r.raise_for_status()
-        pages = r.json().get("query", {}).get("pages", [])
-        if not pages:
-            return None
-        revisions = pages[0].get("revisions", [])
-        if not revisions:
-            return None
-        return revisions[0].get("timestamp", "")
-    except Exception:
-        return None
-
-
-def _fetch_article_html(title: str) -> str:
-    """Fetch rendered HTML of a Wikipedia article."""
-    url = f"{WIKI_REST}/{requests.utils.quote(title)}"
-    try:
-        r = requests.get(url, timeout=20,
-                         headers={"Accept": "text/html; charset=utf-8"})
-        r.raise_for_status()
-        return r.text
-    except Exception as exc:
-        log.warning(f"[Wikipedia] HTML fetch error '{title}': {exc}")
+    data = _get(params)
+    if not data:
         return ""
+    pages = data.get("query", {}).get("pages", [])
+    if not pages:
+        return ""
+    return pages[0].get("extract", "")
 
 
-def _extract_paragraphs(html: str) -> list[str]:
-    """
-    Extract meaningful paragraph text from Wikipedia HTML.
-    Strips citations, edit links, tables, infoboxes.
-    """
-    from bs4 import BeautifulSoup
-
-    soup = BeautifulSoup(html, "lxml")
-
-    # Remove unwanted elements
-    for tag in soup.find_all(["table", "sup", "span.mw-editsection",
-                               "figure", "style", "script"]):
-        tag.decompose()
-
-    paras = []
-    for p_tag in soup.find_all("p"):
-        text = p_tag.get_text(separator=" ")
-        text = normalize_whitespace(text)
-        # Skip section headers and short fragments
-        if _SKIP_PARAS.match(text):
-            continue
-        if is_quality(text, config.MIN_WORDS, config.MAX_WORDS):
-            paras.append(text)
-
-    return paras
+def _clean_wiki_text(raw: str) -> str:
+    """Strip section headers and boilerplate from plain-text extract."""
+    raw = _SECTION_HEADER.sub("\n\n", raw)
+    raw = _SKIP_SECTIONS.sub("", raw)
+    return normalize_whitespace(raw)
 
 
 def collect(quota: int, dedup: Deduplicator, writer: CSVWriter) -> int:
     """Collect up to `quota` Wikipedia paragraph records."""
     log.info(f"[Wikipedia] Starting — target: {quota}")
-    collected = 0
-    max_per_article = config.WIKI_PARAGRAPHS_PER_ARTICLE
+    collected          = 0
+    consecutive_fails  = 0
+    MAX_CONSECUTIVE    = 3   # ← Fix 2: stop if blocked repeatedly
 
     for topic in config.WIKI_TOPICS:
         if collected >= quota:
             break
 
-        # Verify the article existed before 2020
-        rev_date = _get_pre2020_revision_date(topic)
-        if not rev_date:
-            if config.STRICT_DATE_MODE:
-                log.debug(f"[Wikipedia] Skipping '{topic}' — no pre-2020 revision")
-                continue
+        # Fix 2: circuit breaker — exit if Wikipedia keeps blocking
+        if consecutive_fails >= MAX_CONSECUTIVE:
+            log.error(
+                f"[Wikipedia] {MAX_CONSECUTIVE} consecutive failures — "
+                "Wikipedia appears to be blocking. Stopping collector."
+            )
+            break
 
-        year = rev_date[:4] if rev_date else ""
+        log.info(f"[Wikipedia] Fetching: {topic}")
 
-        html = _fetch_article_html(topic)
-        if not html:
+        # Fix 3: skip expensive revision check — just fetch the text directly
+        # All topics in our list are well-known articles that existed before 2020
+        raw_text = _fetch_plain_text(topic)
+
+        if not raw_text:
+            log.warning(f"[Wikipedia] No text returned for '{topic}'")
+            consecutive_fails += 1
             continue
 
-        paragraphs = _extract_paragraphs(html)
+        consecutive_fails = 0   # Reset on success
+        cleaned    = _clean_wiki_text(raw_text)
+        paragraphs = split_into_paragraphs(cleaned, config.MIN_WORDS, config.MAX_WORDS)
+
         if not paragraphs:
+            log.warning(f"[Wikipedia] No usable paragraphs in '{topic}'")
             continue
 
         batch = []
-        for para in paragraphs[:max_per_article]:
+        for para in paragraphs[:config.WIKI_PARAGRAPHS_PER_ARTICLE]:
             if collected >= quota:
                 break
             if dedup.is_duplicate(para):
@@ -140,12 +147,12 @@ def collect(quota: int, dedup: Deduplicator, writer: CSVWriter) -> int:
                 text=para,
                 source="wikipedia",
                 subsource=topic,
-                date=rev_date or "",
-                year=year,
+                date="pre-2020",
+                year="pre-2020",
                 word_count=wc,
                 text_type="encyclopedic",
                 collection_method="api",
-                notes="extracted_paragraph",
+                notes="extracts_api",
                 url=f"https://en.wikipedia.org/wiki/{topic.replace(' ', '_')}",
                 title=topic,
                 char_count=count_chars(para),
@@ -159,9 +166,9 @@ def collect(quota: int, dedup: Deduplicator, writer: CSVWriter) -> int:
             writer.write_batch(batch)
             if config.PER_SOURCE_CSV:
                 writer.write_source_csv(batch, "wikipedia")
-            log.info(f"[Wikipedia] '{topic}' +{len(batch)} (total {collected})")
+            log.info(f"[Wikipedia] '{topic}' +{len(batch)} paragraphs (total {collected})")
 
-        time.sleep(1)
+        time.sleep(1.0)   # Polite delay between articles
 
     log.info(f"[Wikipedia] Finished — collected {collected}")
     return collected

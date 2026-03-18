@@ -1,6 +1,5 @@
 """
-config.py — Central configuration for all pipeline settings.
-Edit this file to adjust quotas, thresholds, sources, and output paths.
+config.py — Central configuration. Edit this to adjust quotas, paths, thresholds.
 """
 
 import os
@@ -10,18 +9,16 @@ from datetime import datetime
 #  OUTPUT
 # ─────────────────────────────────────────────────────────────────
 
-OUTPUT_DIR = "output"
-MAIN_CSV = os.path.join(OUTPUT_DIR, "human_texts_dataset.csv")
-PER_SOURCE_CSV = True       # Also save individual source CSVs per run
+OUTPUT_DIR   = "output"
+MAIN_CSV     = os.path.join(OUTPUT_DIR, "human_texts_dataset.csv")
+PER_SOURCE_CSV = True    # Always write individual source CSVs
 
 # ─────────────────────────────────────────────────────────────────
 #  TEXT QUALITY THRESHOLDS
 # ─────────────────────────────────────────────────────────────────
 
-MIN_WORDS = 50              # Hard minimum — skip anything shorter
-MAX_WORDS = 300             # Hard maximum — truncate or skip beyond this
-PREFERRED_MIN_WORDS = 80    # Soft lower bound (used for scoring, not hard skip)
-PREFERRED_MAX_WORDS = 250   # Soft upper bound
+MIN_WORDS  = 50
+MAX_WORDS  = 300
 
 # ─────────────────────────────────────────────────────────────────
 #  DATE FILTERING
@@ -29,149 +26,114 @@ PREFERRED_MAX_WORDS = 250   # Soft upper bound
 
 CUTOFF_DATE = datetime(2020, 1, 1)
 CUTOFF_TS   = int(CUTOFF_DATE.timestamp())   # 1577836800
-
-# If True:  skip records where date is unknown (strict)
-# If False: keep them with year=None (permissive)
 STRICT_DATE_MODE = False
 
 # ─────────────────────────────────────────────────────────────────
-#  PER-SOURCE ENABLE / QUOTA
+#  PER-SOURCE QUOTAS  (matches your original targets)
 # ─────────────────────────────────────────────────────────────────
 
 SOURCES = {
-    "hackernews":    {"enabled": True,  "quota": 180},
-    "stackexchange": {"enabled": True,  "quota": 220},
-    "gutenberg":     {"enabled": True,  "quota": 100},
-    "wikipedia":     {"enabled": True,  "quota": 180},
-    "wayback":       {"enabled": True,  "quota": 250},
-    "reddit":        {"enabled": True,  "quota": 250},
-    "amazon":        {"enabled": True,  "quota": 220},
+    "hackernews":   {"enabled": True, "quota": 180},
+    "gutenberg":    {"enabled": True, "quota": 100},
+    "wikipedia":    {"enabled": True, "quota": 180},
+    "devto":        {"enabled": True, "quota": 220},   # replaces stackexchange
+    "medium":       {"enabled": True, "quota": 250},   # replaces wayback
+    "googlemaps":  {"enabled": True, "quota": 250},   # replaces huggingface
+    "yelp":         {"enabled": True, "quota": 220},   # replaces amazon
 }
 
-# ─────────────────────────────────────────────────────────────────
-#  REDDIT
-# ─────────────────────────────────────────────────────────────────
-
-# Reddit — no API key needed (uses public .json endpoints)
-REDDIT_USER_AGENT = "HumanTextDataset/1.0 (academic research; by Proud_Commission_732)"
-
-
-# (subreddit_name, per_subreddit_limit)
-REDDIT_SUBREDDITS = [
-    ("AskReddit",           35),
-    ("worldnews",           25),
-    ("science",             25),
-    ("todayilearned",       25),
-    ("personalfinance",     20),
-    ("travel",              20),
-    ("LifeAdvice",          20),
-    ("tifu",                20),
-    ("relationship_advice", 20),
-    ("cooking",             20),
-    ("explainlikeimfive",   20),
+# ── Google Maps Reviews (UCSD Google Local Dataset) ───────────────
+# Pre-2020 dataset from McAuley Labs — no API key, no scraping.
+# Direct gzipped JSON download from UCSD servers.
+GOOGLEMAPS_SAMPLE_STRIDE = 150    # Every Nth row from state files
+GOOGLEMAPS_HF_CANDIDATES = [
+    ("McAuley-Lab/Google-Local-Reviews-2021", None,  "train"),
+    ("google_local_reviews",                  None,  "train"),
+    ("jhan21/google-local-reviews",           None,  "train"),
 ]
+GOOGLEMAPS_SAMPLE_STRIDE = 200   # Take every Nth review for variety
+GOOGLEMAPS_MIN_RATING    = 1
+GOOGLEMAPS_MAX_RATING    = 5
 
 # ─────────────────────────────────────────────────────────────────
-#  HACKER NEWS  (Algolia API — no key needed)
+#  HACKER NEWS  (Algolia API, no key)
 # ─────────────────────────────────────────────────────────────────
 
-HN_ALGOLIA_BASE = "https://hn.algolia.com/api/v1/search_by_date"
+HN_ALGOLIA_BASE  = "https://hn.algolia.com/api/v1/search_by_date"
 HN_HITS_PER_PAGE = 50
-HN_MAX_PAGES = 12           # 12 × 50 = 600 candidates → ~180 pass filters
 
-# ─────────────────────────────────────────────────────────────────
-#  STACK EXCHANGE  (Official API — no key needed, optional key below)
-# ─────────────────────────────────────────────────────────────────
-
-SE_API_BASE = "https://api.stackexchange.com/2.3"
-SE_API_KEY  = ""            # Register at stackapps.com for higher quota
-SE_PAGE_SIZE = 50
-
-# (site_slug, per_site_limit)
-SE_SITES = [
-    ("stackoverflow",  45),
-    ("travel",         30),
-    ("cooking",        30),
-    ("english",        30),
-    ("workplace",      30),
-    ("scifi",          25),
-    ("worldbuilding",  30),
+# Sample across 3 time bands to prevent single-day clustering
+# Format: (band_label, ts_start, ts_end, quota_share)
+HN_TIME_BANDS = [
+    ("2012-2015", 1325376000, 1420070400, 60),   # Jan 2012 – Jan 2015
+    ("2015-2017", 1420070400, 1483228800, 60),   # Jan 2015 – Jan 2017
+    ("2017-2020", 1483228800, 1577836800, 60),   # Jan 2017 – Jan 2020
 ]
 
-SE_REMOVE_CODE_BLOCKS = True   # Strip <pre><code> blocks from answers
+# ── Dev.to ────────────────────────────────────────────────────────
+DEVTO_API_BASE = "https://dev.to/api/articles"
+DEVTO_TAGS = [
+    "python", "javascript", "webdev", "programming", "beginners",
+    "career", "productivity", "linux", "tutorial", "discuss",
+    "devops", "opensource", "database", "security", "career",
+]
 
 # ─────────────────────────────────────────────────────────────────
-#  WIKIPEDIA
+#  WIKIPEDIA  (MediaWiki plain-text extracts API)
 # ─────────────────────────────────────────────────────────────────
 
 WIKI_API_BASE = "https://en.wikipedia.org/w/api.php"
-WIKI_PARAGRAPHS_PER_ARTICLE = 4   # Max paragraph chunks extracted per article
+WIKI_PARAGRAPHS_PER_ARTICLE = 5
 
 WIKI_TOPICS = [
-    "Climate change", "World War II", "Machine learning",
-    "Solar system", "Renaissance", "Ancient Rome", "Psychology",
-    "Jazz music", "Evolution", "Quantum mechanics",
-    "French Revolution", "Buddhism", "Apollo program",
-    "Roman Empire", "History of the Internet", "Great Depression",
-    "Cold War", "Human migration", "Plate tectonics", "DNA",
-    "Black hole", "William Shakespeare", "Leonardo da Vinci",
-    "Albert Einstein", "Industrial Revolution", "Ottoman Empire",
-    "Silk Road", "Democracy", "Olympic Games", "Periodic table",
-    "Magna Carta", "Enlightenment", "Baroque music",
-    "Human anatomy", "Artificial intelligence", "Cryptocurrency",
-    "Photography history", "Roman Catholic Church", "Amazon River",
-    "Ancient Egypt", "Byzantine Empire", "Colonialism",
-    "History of medicine", "Impressionism", "Nuclear physics",
-    "Romanticism", "Stoicism",
+    "Climate change", "World War II", "Machine learning", "Solar system",
+    "Renaissance", "Ancient Rome", "Psychology", "Jazz music", "Evolution",
+    "Quantum mechanics", "French Revolution", "Buddhism", "Apollo program",
+    "Roman Empire", "History of the Internet", "Great Depression", "Cold War",
+    "Human migration", "Plate tectonics", "DNA", "Black hole",
+    "William Shakespeare", "Leonardo da Vinci", "Albert Einstein",
+    "Industrial Revolution", "Ottoman Empire", "Silk Road", "Democracy",
+    "Olympic Games", "Periodic table", "Magna Carta", "Enlightenment",
+    "Baroque music", "Human anatomy", "Artificial intelligence",
+    "History of medicine", "Impressionism", "Stoicism", "Colonialism",
+    "Byzantine Empire", "Ancient Egypt", "Roman Catholic Church",
+    "Romanticism", "Nuclear physics", "Photography history",
+    "Cryptocurrency", "Amazon River", "Philosophy of mind", "Photosynthesis",
 ]
 
-# ─────────────────────────────────────────────────────────────────
-#  WAYBACK MACHINE
-# ─────────────────────────────────────────────────────────────────
-
-WAYBACK_CDX_BASE   = "http://web.archive.org/cdx/search/cdx"
-WAYBACK_FETCH_BASE = "http://web.archive.org/web"
-WAYBACK_BEFORE_TS  = "20200101"    # CDX API timestamp format YYYYMMDD
-
-# Domains to sample archived blog/article pages from
-WAYBACK_DOMAINS = [
-    "blogspot.com", "wordpress.com", "livejournal.com",
-    "salon.com", "slate.com", "theatlantic.com",
-    "arstechnica.com", "smashingmagazine.com",
-    "lifehacker.com", "gizmodo.com", "io9.com",
-    "scienceblogs.com", "typepad.com",
-    "medium.com", "xanga.com",
+# ── Medium ────────────────────────────────────────────────────────
+MEDIUM_FEEDS = [
+    "https://medium.com/feed/towards-data-science",
+    "https://medium.com/feed/the-startup",
+    "https://medium.com/feed/better-programming",
+    "https://medium.com/feed/hackernoon",
+    "https://medium.com/feed/personal-growth",
+    "https://medium.com/feed/ux-design",
+    "https://medium.com/feed/swlh",
+    "https://medium.com/feed/the-writing-cooperative",
+    "https://medium.com/feed/illumination",
+    "https://medium.com/feed/mind-cafe",
+    "https://medium.com/feed/age-of-awareness",
+    "https://medium.com/feed/better-humans",
+    "https://medium.com/feed/the-post-grad-survival-guide",
+    "https://medium.com/feed/free-code-camp",
+    "https://medium.com/feed/javascript-in-plain-english",
 ]
-
-WAYBACK_PAGES_PER_DOMAIN = 20     # CDX results to try per domain
-
 # ─────────────────────────────────────────────────────────────────
-#  PROJECT GUTENBERG  (Gutendex public API)
+#  PROJECT GUTENBERG  (Direct download, no external API)
 # ─────────────────────────────────────────────────────────────────
 
-#GUTENDEX_API  = "https://gutendex.com/books"
-GUTENBERG_CHUNK_WORDS = 180       # Words per extracted paragraph chunk
-GUTENBERG_MAX_BOOKS   = 20
-GUTENBERG_GENRES = [
-    "fiction", "history", "philosophy", "science", "adventure",
-]
+GUTENBERG_MAX_BOOKS = 25
 
-# ─────────────────────────────────────────────────────────────────
-#  AMAZON  (manual HTML import + optional direct scraping)
-# ─────────────────────────────────────────────────────────────────
-
-AMAZON_HTML_IMPORT_DIR = "amazon_html_exports"   # Drop saved HTML files here
-
-# Optional direct scraping (fragile — expect blocks without proxy rotation)
-AMAZON_SCRAPE_ENABLED = False
-AMAZON_ASINS = [
-    "B08N5WRWNW", "B07XJ8C8F7", "B09B8RVKGW",
-    "B07FZ8S74R", "B00FLYWNYQ", "B074W9TM5J",
-]
+# ── Yelp ──────────────────────────────────────────────────────────
+# yelp_review_full from HuggingFace (Yelp Academic Dataset, pre-2020)
+YELP_MIN_STARS = 1    # Include all ratings for diversity
+YELP_MAX_STARS = 5
+YELP_SAMPLE_STRIDE = 500   # Take every Nth review to get variety
 
 # ─────────────────────────────────────────────────────────────────
 #  LOGGING
 # ─────────────────────────────────────────────────────────────────
 
-LOG_LEVEL = "INFO"    # DEBUG | INFO | WARNING | ERROR
+LOG_LEVEL = "INFO"
 LOG_FILE  = "pipeline.log"

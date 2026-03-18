@@ -1,35 +1,52 @@
 """
-utils/logger.py — Centralised logging setup used by all modules.
+utils/logger.py — Centralised logging setup for the pipeline.
 """
 
 import logging
-import sys
+import os
 
 
-def get_logger(name: str) -> logging.Logger:
-    """Return a named logger with console + file handlers."""
-    import config  # imported here to avoid circular issues at startup
+def setup_logging(level: str = "INFO", log_file: str = "pipeline.log") -> None:
+    """
+    Configure root logger with:
+      - Console handler (stdout)
+      - File handler (log_file)
+    Call this once at the start of main.py.
+    """
+    numeric_level = getattr(logging, level.upper(), logging.INFO)
 
-    logger = logging.getLogger(name)
-    if logger.handlers:
-        return logger   # Already configured (idempotent)
+    # Root logger
+    root = logging.getLogger()
+    root.setLevel(numeric_level)
 
-    level = getattr(logging, config.LOG_LEVEL, logging.INFO)
-    logger.setLevel(level)
+    # Avoid duplicate handlers if called more than once
+    if root.handlers:
+        root.handlers.clear()
 
-    fmt = logging.Formatter(
-        "%(asctime)s  [%(levelname)s]  %(name)s — %(message)s",
+    formatter = logging.Formatter(
+        fmt="%(asctime)s  [%(levelname)s]  %(name)s — %(message)s",
         datefmt="%H:%M:%S",
     )
 
     # Console handler
-    ch = logging.StreamHandler(sys.stdout)
-    ch.setFormatter(fmt)
-    logger.addHandler(ch)
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(numeric_level)
+    console_handler.setFormatter(formatter)
+    root.addHandler(console_handler)
 
     # File handler
-    fh = logging.FileHandler(config.LOG_FILE, encoding="utf-8")
-    fh.setFormatter(fmt)
-    logger.addHandler(fh)
+    try:
+        file_handler = logging.FileHandler(log_file, encoding="utf-8")
+        file_handler.setLevel(numeric_level)
+        file_handler.setFormatter(formatter)
+        root.addHandler(file_handler)
+    except Exception as exc:
+        root.warning(f"Could not create log file '{log_file}': {exc}")
 
-    return logger
+
+def get_logger(name: str) -> logging.Logger:
+    """
+    Return a named logger. Call setup_logging() first in main.py.
+    Usage: log = get_logger("hackernews")
+    """
+    return logging.getLogger(name)
